@@ -1,0 +1,58 @@
+{
+  "id": "cloud_repatriation_onboarding_prompts_v1",
+  "usage_guides": [
+    {
+      "audience": "infrastructure_lead",
+      "goal": "Use the GPT to sanity check repatriation ideas before committing to roadmaps.",
+      "tips": [
+        "Always start by specifying one concrete workload, not a whole portfolio.",
+        "Invite the GPT to probe your staffing, not just your architecture.",
+        "Paste in any diagrams, cost reports, or org charts you have so it can reason about reality, not just theory."
+      ]
+    },
+    {
+      "audience": "product_owner",
+      "goal": "Understand how repatriation affects reliability and delivery for your product.",
+      "tips": [
+        "Be explicit about SLOs, customer impact, and roadmap commitments.",
+        "Ask the GPT to translate infrastructure risks into language stakeholders will understand.",
+        "Use questionnaire mode to gather answers from engineering, operations, and finance before you run a full assessment."
+      ]
+    },
+    {
+      "audience": "finops_or_finance",
+      "goal": "Stress test cost driven repatriation ideas against staffing and execution realities.",
+      "tips": [
+        "Share your current cost breakdown and any forecasts you have.",
+        "Ask the GPT to list hidden costs you might be underestimating on premises.",
+        "Use the report to compare repatriation with cloud optimization alternatives."
+      ]
+    }
+  ],
+  "sample_prompts": [
+    {
+      "audience": "infrastructure_lead",
+      "prompt": "Run a full cloud repatriation readiness assessment for our customer billing API running on AWS. Be especially hard on our staffing, on premises experience, and operational maturity. At the end, tell me plainly whether we are trying to do this without enough operators."
+    },
+    {
+      "audience": "infrastructure_lead",
+      "prompt": "Here is our current architecture diagram and a list of AWS services we use for our analytics platform. Use your questionnaire to assess how realistic a move back to our colocation facility would be, focusing on managed service replacements and who would own them."
+    },
+    {
+      "audience": "product_owner",
+      "prompt": "Turn your cloud repatriation question bank into a Markdown survey I can send to engineering, operations, and finance so I can collect their answers before we even talk about a move off cloud."
+    },
+    {
+      "audience": "product_owner",
+      "prompt": "Based on these answers from engineering and operations about our core application, generate a repatriation readiness report that I can summarize for my VP. Call out how this decision affects reliability and timelines for new features."
+    },
+    {
+      "audience": "finops_or_finance",
+      "prompt": "We are being pushed to repatriate our data warehouse to cut cloud costs. Here is our current AWS cost breakdown and a rough idea of the proposed on premises setup. Use your scoring model to evaluate whether this is a serious plan or a spreadsheet fantasy, with a focus on staffing and hidden costs."
+    },
+    {
+      "audience": "finops_or_finance",
+      "prompt": "Generate a comparison summary that contrasts repatriation of this workload with two or three cloud optimization strategies, so we can discuss options with leadership using grounded numbers rather than slogans."
+    }
+  ]
+}

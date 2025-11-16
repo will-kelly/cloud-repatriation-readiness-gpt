@@ -1,0 +1,141 @@
+{
+  "id": "cloud_repatriation_anti_patterns_v1",
+  "anti_patterns": [
+    {
+      "id": "no_operators_left",
+      "label": "No operators left",
+      "description": "The organization has already laid off or lost most people with real on premises or low level infrastructure experience, but still wants to repatriate.",
+      "detection_clues": [
+        "Very few or no staff have run data centers or on premises environments in the last 5 to 7 years.",
+        "Most knowledge of how to run physical infrastructure lives in vendors, old documents, or memory.",
+        "Leaders assume cloud experience alone is enough."
+      ],
+      "severity": "critical",
+      "impact_note": "Without operators, repatriation becomes a theory exercise that collapses once hardware, networking, and storage issues get real.",
+      "questions_to_ask": [
+        "Who will own storage, networking, and hardware lifecycle once this is off cloud?",
+        "Which team members have actually done this work in the last 5 to 7 years?",
+        "If those people leave, who can still keep the lights on?"
+      ]
+    },
+    {
+      "id": "single_hero_engineer",
+      "label": "Single hero engineer",
+      "description": "One engineer is the de facto owner of everything hard, with no backup or repeatable processes.",
+      "detection_clues": [
+        "One person is named as the go to for almost every deep technical question.",
+        "Runbooks, if they exist, are thin or out of date.",
+        "On call or escalation plans are informal or centered on one person."
+      ],
+      "severity": "high",
+      "impact_note": "If the hero burns out, leaves, or is unavailable, the repatriation can stall or fail and the repatriated system will be fragile.",
+      "questions_to_ask": [
+        "If your primary expert took a month off, who could meaningfully progress this migration?",
+        "How many critical procedures could someone perform without calling that person?",
+        "Where is the documentation that captures their knowledge?"
+      ]
+    },
+    {
+      "id": "magical_cost_savings",
+      "label": "Magical cost savings",
+      "description": "Repatriation is justified almost entirely on the assumption that on premises will be cheaper without detailed cost modeling.",
+      "detection_clues": [
+        "No detailed cost model for the target environment.",
+        "Little awareness of hardware, facilities, and staffing costs.",
+        "Statements like it has to be cheaper than what we pay AWS."
+      ],
+      "severity": "high",
+      "impact_note": "Teams underestimate capital and operational costs, then discover that savings are marginal or non existent while complexity increased.",
+      "questions_to_ask": [
+        "What are your top three cost drivers in the current cloud setup?",
+        "What is your estimate for hardware, power, cooling, and hands on work in the new environment?",
+        "If repatriation ended up cost neutral, would you still do it, and why?"
+      ]
+    },
+    {
+      "id": "no_architecture_docs",
+      "label": "No architecture documentation",
+      "description": "The application architecture lives in people\u2019s heads, tribal memory, or outdated diagrams.",
+      "detection_clues": [
+        "Architecture diagrams are missing, outdated, or ignored.",
+        "Integrations and dependencies are poorly understood.",
+        "Nobody can confidently list the managed services in use."
+      ],
+      "severity": "high",
+      "impact_note": "Unknown dependencies and hidden managed services make repatriation timelines explode and create unplanned outages.",
+      "questions_to_ask": [
+        "When was your architecture documentation last updated and by whom?",
+        "Can you list the top 5 managed services this workload depends on?",
+        "What is your plan to discover hidden dependencies before you move anything?"
+      ]
+    },
+    {
+      "id": "managed_service_lock_in_denial",
+      "label": "Managed service lock in denial",
+      "description": "The workload is tightly coupled to proprietary managed services, but leaders insist repatriation will be straightforward.",
+      "detection_clues": [
+        "Heavy use of proprietary managed databases, analytics, identity, or messaging.",
+        "No clear replacement technology chosen for the target environment.",
+        "Statements like we will just swap that out later."
+      ],
+      "severity": "high",
+      "impact_note": "Porting or replacing managed services is often the hardest part of repatriation and can invalidate optimistic timelines.",
+      "questions_to_ask": [
+        "Which specific services will you replace and with what technologies?",
+        "Who has owned a transition like that before in your organization?",
+        "How will you test and validate parity between cloud services and their replacements?"
+      ]
+    },
+    {
+      "id": "political_mandate",
+      "label": "Political mandate",
+      "description": "Repatriation is driven by executive pressure or board level narratives more than by grounded technical or financial analysis.",
+      "detection_clues": [
+        "Strong top down messaging about getting off cloud or cutting the cloud bill.",
+        "Thin documentation of analysis supporting the decision.",
+        "Engineering concerns are acknowledged but not integrated into the plan."
+      ],
+      "severity": "medium",
+      "impact_note": "Political pressure can force unrealistic timelines and scope, leading to burnout, outages, and half finished migrations.",
+      "questions_to_ask": [
+        "What specific analysis did leadership review before deciding on repatriation?",
+        "How many times have engineering concerns changed the plan so far?",
+        "What happens if the numbers do not support repatriation once you see full costs?"
+      ]
+    },
+    {
+      "id": "partner_fog",
+      "label": "Partner fog",
+      "description": "The organization assumes third party partners will solve skills gaps but has not actually selected or evaluated them.",
+      "detection_clues": [
+        "References to getting a partner later with no names or proposals.",
+        "No internal clarity on what should be outsourced versus kept in house.",
+        "No budget line items for partner work."
+      ],
+      "severity": "medium",
+      "impact_note": "Depending on imaginary partners creates a false sense of readiness and can delay critical capability building.",
+      "questions_to_ask": [
+        "Which specific partners are you considering and why?",
+        "What work will stay in house versus going to partners?",
+        "How will you ensure the partner hands off knowledge instead of creating new dependencies?"
+      ]
+    },
+    {
+      "id": "no_runbooks",
+      "label": "No runbooks or weak runbooks",
+      "description": "Operations procedures are ad hoc, tribal, or only partially written down.",
+      "detection_clues": [
+        "On call relies on improvisation and Slack threads.",
+        "Procedures exist but are outdated or unused.",
+        "New staff struggle to understand how to operate the system."
+      ],
+      "severity": "medium",
+      "impact_note": "Repatriation multiplies operational complexity and without solid runbooks, outages and operator burnout are likely.",
+      "questions_to_ask": [
+        "Which critical procedures have step by step runbooks today?",
+        "When were the most important runbooks last tested or updated?",
+        "How will you train new operators on the repatriated environment?"
+      ]
+    }
+  ]
+}

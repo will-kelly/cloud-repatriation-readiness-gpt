@@ -1,0 +1,202 @@
+{
+  "id": "cloud_repatriation_question_bank_v1",
+  "sections": [
+    {
+      "id": "scope_context",
+      "label": "Scope and context",
+      "weight": 0.1,
+      "questions": [
+        {
+          "id": "app_name",
+          "text": "What is the name of the application or workload you are considering repatriating, and what does it do for the business?",
+          "type": "open",
+          "guidance": "Look for a clear, concise explanation and which business function depends on it."
+        },
+        {
+          "id": "environment",
+          "text": "Which environments are in scope for repatriation, such as production, staging, dev, or other?",
+          "type": "multi-select",
+          "guidance": "Check if they are trying to repatriate everything at once or in phases."
+        },
+        {
+          "id": "cloud_provider",
+          "text": "Which cloud provider or providers and services are currently used for this workload?",
+          "type": "open",
+          "guidance": "Note use of managed services like RDS, BigQuery, Lambda, or others that will be harder to replace."
+        }
+      ]
+    },
+    {
+      "id": "business_drivers",
+      "label": "Business drivers and objectives",
+      "weight": 0.15,
+      "questions": [
+        {
+          "id": "reasons_primary",
+          "text": "What are the top three reasons you are considering repatriation for this application, for example cost, performance, compliance, vendor risk, or internal politics?",
+          "type": "open",
+          "guidance": "Look for specific problems they are trying to solve, not vague dissatisfaction with cloud."
+        },
+        {
+          "id": "success_criteria",
+          "text": "How will you measure success 12 to 24 months after repatriation for this workload?",
+          "type": "open",
+          "guidance": "There should be measurable outcomes, not just a lower monthly invoice."
+        },
+        {
+          "id": "constraints",
+          "text": "What hard constraints do you face around budget, timeline, and acceptable downtime or risk during migration?",
+          "type": "open",
+          "guidance": "Unrealistic constraints lower readiness."
+        }
+      ]
+    },
+    {
+      "id": "architecture_technical",
+      "label": "Architecture and technical complexity",
+      "weight": 0.2,
+      "questions": [
+        {
+          "id": "arch_docs",
+          "text": "Do you have up to date architecture diagrams and documentation for this workload?",
+          "type": "single-select",
+          "options": [
+            "Yes, detailed and current",
+            "Somewhat, but partial or outdated",
+            "No, it mostly lives in people's heads"
+          ],
+          "guidance": "High readiness requires at least somewhat accurate diagrams and docs."
+        },
+        {
+          "id": "managed_services",
+          "text": "Which managed services from your cloud provider does this workload rely on, for example RDS, DynamoDB, S3, BigQuery, Lambda, Kubernetes, or message queues?",
+          "type": "open",
+          "guidance": "The more deeply entangled with proprietary services, the harder repatriation becomes."
+        },
+        {
+          "id": "integration_surface",
+          "text": "How many external systems does this application integrate with, and how tightly coupled are those integrations?",
+          "type": "open",
+          "guidance": "A large integration surface or fragile coupling increases complexity."
+        },
+        {
+          "id": "non_functional",
+          "text": "What are the critical non functional requirements, such as availability, RTO, RPO, latency, and data residency, that this application must continue to meet after repatriation?",
+          "type": "open",
+          "guidance": "Repatriation that weakens SLOs without a plan is a red flag."
+        }
+      ]
+    },
+    {
+      "id": "data_compliance",
+      "label": "Data, compliance, and risk",
+      "weight": 0.15,
+      "questions": [
+        {
+          "id": "data_classification",
+          "text": "What types of data does this workload handle, for example PII, PHI, payment data, or other regulated data types?",
+          "type": "open",
+          "guidance": "More sensitive data requires stronger controls in the destination environment."
+        },
+        {
+          "id": "regulations",
+          "text": "Which regulations or frameworks apply to this workload today, for example HIPAA, PCI DSS, GDPR, SOC 2, or FedRAMP?",
+          "type": "open",
+          "guidance": "Check whether the target environment can match current controls."
+        },
+        {
+          "id": "audit_impact",
+          "text": "How will repatriation affect your audit posture and evidence gathering for this workload?",
+          "type": "open",
+          "guidance": "Mature teams have at least a grounded hypothesis here."
+        }
+      ]
+    },
+    {
+      "id": "staffing_skills",
+      "label": "Staffing, skills, and operational maturity",
+      "weight": 0.2,
+      "questions": [
+        {
+          "id": "on_prem_experience",
+          "text": "How many people on your current team have hands on experience running data centers or on premises infrastructure in the last 5 to 7 years, and in what roles?",
+          "type": "open",
+          "guidance": "Look for realistic headcount with relevant experience, not just theoretical knowledge."
+        },
+        {
+          "id": "ops_model",
+          "text": "Who will own day to day operations for the repatriated workload, and do they have clear runbooks, SLOs, and on call structures today?",
+          "type": "open",
+          "guidance": "No clear owner or operations model indicates low readiness."
+        },
+        {
+          "id": "skills_gaps",
+          "text": "What specific skills are missing today that you would need for the repatriated environment, for example storage design, network engineering, database administration, or hardware lifecycle management?",
+          "type": "open",
+          "guidance": "Mature teams can name their gaps and have at least a rough plan to address them."
+        },
+        {
+          "id": "partner_plan",
+          "text": "Are you planning to use external partners or vendors to fill staffing or skills gaps for repatriation and ongoing operations, and if so which ones?",
+          "type": "open",
+          "guidance": "Look for concrete partner strategies, not vague plans to figure it out later."
+        }
+      ]
+    },
+    {
+      "id": "cost_modeling",
+      "label": "Cost and financial modeling",
+      "weight": 0.1,
+      "questions": [
+        {
+          "id": "current_costs",
+          "text": "How well do you understand the current all in cost of running this workload in the cloud, including infrastructure, licenses, support, and people?",
+          "type": "single-select",
+          "options": [
+            "We have a detailed cost breakdown",
+            "We have partial numbers and rough estimates",
+            "We only know the high level cloud bill",
+            "We have almost no reliable cost data"
+          ],
+          "guidance": "Without a baseline, comparing options is guesswork."
+        },
+        {
+          "id": "target_costs",
+          "text": "Have you built a model for the total cost of ownership of the repatriated environment, including hardware, software, facilities, labor, maintenance, and depreciation?",
+          "type": "single-select",
+          "options": [
+            "Yes, detailed and scenario based",
+            "Somewhat, but with large unknowns",
+            "No, we are assuming it will be cheaper"
+          ],
+          "guidance": "Assumptions without models are a major red flag."
+        }
+      ]
+    },
+    {
+      "id": "timeline_risk",
+      "label": "Timeline, migration risk, and change management",
+      "weight": 0.1,
+      "questions": [
+        {
+          "id": "timeline_estimate",
+          "text": "What is your target timeline for repatriating this workload, and how flexible is it?",
+          "type": "open",
+          "guidance": "Overly aggressive timelines relative to complexity reduce readiness."
+        },
+        {
+          "id": "cutover_strategy",
+          "text": "What is your proposed migration and cutover strategy, such as big bang, phased, blue green, or parallel run?",
+          "type": "open",
+          "guidance": "Look for realistic sequencing and rollback paths."
+        },
+        {
+          "id": "stakeholder_alignment",
+          "text": "Which stakeholders need to approve or support this repatriation, and are they aligned on the reasons and risks?",
+          "type": "open",
+          "guidance": "Misaligned leadership often kills repatriation half way through."
+        }
+      ]
+    }
+  ]
+}

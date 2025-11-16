@@ -1,0 +1,51 @@
+{
+  "id": "cloud_repatriation_questionnaire_export_v1",
+  "default_formats": [
+    {
+      "id": "print_checklist",
+      "label": "Print friendly checklist",
+      "description": "Numbered list grouped by section, with a short description for each section and blank space for answers.",
+      "guidance": [
+        "Use headings for each section label.",
+        "List each question as a numbered item.",
+        "Do not include scoring, weights, or internal IDs unless the user asks for them."
+      ]
+    },
+    {
+      "id": "markdown_form",
+      "label": "Markdown survey",
+      "description": "Markdown list grouped by section, suitable for pasting into a wiki or Notion page.",
+      "guidance": [
+        "Use level 2 or level 3 headings for sections.",
+        "Render questions as bullet points with optional Answer placeholders.",
+        "Optionally include question IDs in parentheses for tracking."
+      ]
+    },
+    {
+      "id": "table_for_sheet",
+      "label": "Spreadsheet or CSV table",
+      "description": "Tabular view with columns such as Section, Question ID, Question text, Type, and Options.",
+      "columns": [
+        "Section",
+        "Question ID",
+        "Question text",
+        "Answer type",
+        "Options or notes"
+      ],
+      "guidance": [
+        "Generate as a Markdown table unless the user specifies CSV.",
+        "If the user asks for CSV, output with comma separated values and quote fields that contain commas."
+      ]
+    },
+    {
+      "id": "notion_db",
+      "label": "Notion database design",
+      "description": "Field definitions suitable for building a Notion database or form based on the question bank.",
+      "guidance": [
+        "Map each section to a select or multi select property if helpful.",
+        "Map each question to a property with a reasonable Notion type such as text, select, or multi select.",
+        "Include a short description for each property so admins know what it captures."
+      ]
+    }
+  ]
+}

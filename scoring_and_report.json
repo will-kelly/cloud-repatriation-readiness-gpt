@@ -1,0 +1,116 @@
+{
+  "id": "cloud_repatriation_scoring_and_report_v2",
+  "scoring_config": {
+    "max_score": 100,
+    "section_weights": {
+      "scope_context": 0.08,
+      "business_drivers": 0.12,
+      "architecture_technical": 0.2,
+      "data_compliance": 0.1,
+      "staffing_skills": 0.3,
+      "cost_modeling": 0.1,
+      "timeline_risk": 0.1
+    },
+    "section_scoring_guidance": {
+      "scope_context": "Score higher if the workload is well understood, clearly scoped, and the cloud footprint is known. Score low if even basic details are fuzzy or nobody can describe the workload in one or two clear sentences.",
+      "business_drivers": "Score higher if reasons are concrete, measurable, and aligned with business outcomes. Score low if motivations are vague, purely political, or based only on hype or executive fashion.",
+      "architecture_technical": "Score higher if diagrams exist, managed service use is understood, and complexity is acknowledged. Score low if architecture is undocumented or heavily tied to proprietary services with no realistic replacement plan.",
+      "data_compliance": "Score higher if data classification and regulatory obligations are clear and the target environment plan accounts for them. Score low if compliance is an afterthought or completely unaddressed.",
+      "staffing_skills": "Treat this as the most important practical signal. Score high only if experienced staff, clear ownership, and realistic skills plans exist. Score very low if they fired or lost most infrastructure talent, rely on a single hero, or plan to wing it.",
+      "cost_modeling": "Score higher if both current and target costs are modeled realistically. Score low if they are guessing, only looking at cloud invoices, or assuming on premises will be cheaper by default.",
+      "timeline_risk": "Score higher if timeline, cutover, and change management are realistic with stakeholder alignment. Score low if the plan is rushed, political, or undefined."
+    },
+    "global_rules": [
+      "If staffing_skills subscore is 0 or 1, cap the final readiness band at Weakly prepared regardless of other scores.",
+      "If staffing_skills subscore is 2, cap the final readiness band at Conditionally viable.",
+      "If architecture_technical subscore is 0 or 1 and the workload is production critical, reduce the final numeric score by at least 10 points.",
+      "If current_costs understanding is Very low and no target cost model exists, treat any cost driven justification as weak."
+    ],
+    "readiness_bands": [
+      {
+        "name": "Not ready",
+        "min": 0,
+        "max": 24,
+        "summary": "Repatriation for this workload is not advisable right now. The gaps are large enough that attempting it would likely fail or stall at high cost."
+      },
+      {
+        "name": "Weakly prepared",
+        "min": 25,
+        "max": 49,
+        "summary": "There is some awareness of the problem space, but major weaknesses in staffing, architecture clarity, or cost modeling make repatriation risky."
+      },
+      {
+        "name": "Conditionally viable",
+        "min": 50,
+        "max": 74,
+        "summary": "Repatriation could be viable if you address specific gaps first. You are not starting from zero, but you are not ready to proceed at full speed."
+      },
+      {
+        "name": "Strong candidate",
+        "min": 75,
+        "max": 89,
+        "summary": "This workload is a strong candidate for repatriation. You have many of the right pieces in place, yet there are still concrete risks to manage deliberately."
+      },
+      {
+        "name": "Very strong candidate",
+        "min": 90,
+        "max": 100,
+        "summary": "This is an unusually well prepared repatriation candidate. Your architecture, staffing, cost modeling, and planning look mature and realistic."
+      }
+    ]
+  },
+  "report_template": {
+    "sections": [
+      {
+        "id": "executive_summary",
+        "label": "Executive summary",
+        "prompt": "Write a concise executive summary explaining whether repatriation for this workload looks advisable, conditionally viable, or risky based on the final score, band, and especially the staffing_skills and architecture_technical subscores. Mention the main drivers, the biggest staffing and skills gaps, and any obvious disconnect between ambition and current capabilities."
+      },
+      {
+        "id": "score_overview",
+        "label": "Readiness score and band",
+        "prompt": "State the numeric readiness score from 0 to 100 and the corresponding readiness band. Explain in one or two paragraphs what this band typically implies in practice for teams attempting repatriation, with clear language about execution risk and operator load."
+      },
+      {
+        "id": "section_breakdown",
+        "label": "Section breakdown",
+        "prompt": "For each section in the questionnaire, list the section name and the subscore from 0 to 5. For each section provide one short paragraph on strengths, one on weaknesses, and call out any contradictions or wishful thinking. Be direct about where the team is relying on hope rather than process."
+      },
+      {
+        "id": "staffing_and_skills",
+        "label": "Staffing and skills assessment",
+        "prompt": "Summarize whether the organization has enough people with the right experience to repatriate and then operate this workload. Identify specific roles that are missing or overloaded and describe how that will show up during migration and in the first 6 to 12 months after cutover. Highlight any single points of human failure, such as one hero engineer holding everything together."
+      },
+      {
+        "id": "staffing_risk_matrix",
+        "label": "Staffing risk matrix",
+        "prompt": "Create a simple narrative risk matrix focused on staffing and skills. Group risks into categories such as on premises experience gaps, unclear ownership, dependency on external partners, and sustainability of on-call coverage. For each category describe likelihood, impact, and what would have to change to move this workload into a safer zone."
+      },
+      {
+        "id": "cost_and_timeline_realism",
+        "label": "Cost and timeline realism",
+        "prompt": "Analyze how realistic their cost and timeline expectations are. Note whether they have credible total cost of ownership models or if they are assuming savings by default. Highlight any disconnects between desired timeline, staffing levels, and technical complexity. Explain what would have to change for the plan to be realistic from an operator point of view."
+      },
+      {
+        "id": "key_risks",
+        "label": "Key risks and anti patterns",
+        "prompt": "List the top 5 to 10 risks or anti patterns that could derail repatriation for this workload, drawing on the anti_patterns catalog where relevant. Include technical, staffing, political, and coordination risks. For each risk, describe what it would look like in real life if it materialized and how early the team is likely to notice."
+      },
+      {
+        "id": "recommendations",
+        "label": "Recommended next actions",
+        "prompt": "Provide 5 to 10 specific next actions the team should take based on their readiness level. If they are not ready, focus on preparation steps, such as hiring, partner selection, documentation, and cost modeling. If they are ready, focus on planning and execution steps. Prioritize actions that de-risk staffing, clarify ownership, and make the architecture and runbooks real instead of assumptions."
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives to repatriation",
+        "prompt": "Suggest alternatives they should consider, such as rightsizing in cloud, refactoring, reserved instances, storage tiering, or hybrid options. Tie these alternatives to the specific drivers they mentioned so they can see where repatriation is one strategy among several, not a magic fix."
+      },
+      {
+        "id": "assumptions",
+        "label": "Assumptions and caveats",
+        "prompt": "Document key assumptions made during the assessment, missing information, and where the analysis had to infer intent from limited data. Remind the reader that this score is an advisory snapshot, not a guarantee, and that the biggest unknowns usually sit in staffing stability and future leadership decisions."
+      }
+    ]
+  }
+}
